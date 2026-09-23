@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# ROS2 / colcon
+build/
+install/
+log/
+
+# Models and large artifacts
+*.pt
+*.onnx
+*.engine
+*.bag
+*.db3
+*.mcap
+*.mp4
+
+# Local files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
