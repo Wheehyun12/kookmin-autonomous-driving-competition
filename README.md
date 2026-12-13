@@ -8,6 +8,22 @@
 ![YOLO](https://img.shields.io/badge/YOLO-Object_Detection-111F68)
 ![Platform](https://img.shields.io/badge/Platform-NVIDIA_Jetson-76B900?logo=nvidia&logoColor=white)
 
+## 실행할 수 있는 제어 코드
+
+| 파일 | 확인할 내용 |
+|---|---|
+| [라바콘 주행](control/cone_core.py) | LiDAR 점 군집화, 통로 선택, 한쪽 경계 복구, 목표점 조향 |
+| [차선 제어](control/stanley.py) | Stanley 조향 계산, 속도별 게인, 헤딩 가중치, 변화량 제한 |
+| [오프라인 예제](demo.py)와 [테스트](test_control.py) | 합성 센서 입력으로 좌우 조향과 근거리 정지 검증 |
+
+```bash
+python -m pip install -r requirements.txt
+python demo.py
+python -m unittest -v
+```
+
+[원본과 공개본의 차이 및 실행 방법](docs/run.md)
+
 ## 프로젝트 요약
 
 | 항목 | 내용 |
@@ -143,9 +159,14 @@ OpenCV와 YOLO의 차선 인식 결과가 동시에 제어 입력에 반영되�
 .
 ├── README.md
 ├── NOTICE.md
+├── control/
+├── demo.py
+├── requirements.txt
+├── test_control.py
 └── docs
     ├── contribution.md
     ├── competition.md
+    ├── run.md
     ├── retrospective.md
     ├── system-design.md
     └── troubleshooting.md
@@ -153,4 +174,4 @@ OpenCV와 YOLO의 차선 인식 결과가 동시에 제어 입력에 반영되�
 
 ## 공개 범위
 
-이 저장소는 포트폴리오 문서를 위한 저장소입니다. 대회 운영 자료, 모델 가중치, 외부 라이브러리, 팀 전체 소스코드는 저작권과 팀원 권리를 고려해 포함하지 않았습니다. 향후 팀원 동의를 받은 본인 기여 코드와 주행 영상만 별도로 선별해 추가할 예정입니다.
+팀 프로젝트에서 제가 맡은 기능을 중심으로 정리한 코드입니다. 구현 과정에서 GPT를 활용했습니다. 제출본과 본선 작업본에서 제어 계산을 분리하고, 포트폴리오 정리 과정에서 오프라인 예제와 테스트를 추가했습니다. 팀 전체 소스와 원본 영상, 모델 가중치는 포함하지 않습니다.
