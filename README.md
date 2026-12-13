@@ -39,7 +39,7 @@
 
 ### 예선
 
-출발 지점부터 라바콘 구간까지 안정적으로 진입하고 통과하는 주행 로직을 담당했습니다. 2D LiDAR 포인트를 군집화해 좌우 라바콘을 구분하고, 두 경계의 중앙 경로를 생성해 Pure Pursuit 기반으로 추종하는 방식을 적용했습니다.
+출발 지점부터 라바콘 구간까지 안정적으로 진입하고 통과하는 주행 로직을 담당했습니다. 2D LiDAR 포인트를 군집화해 좌우 라바콘을 구분하고, 통로 안의 목표점 방향각에 따라 조향 명령을 계산했습니다. 예선 제출본의 계산 과정과 본선에서 맡은 일은 [개인 기여와 검증 기록](docs/contribution.md)에 정리했습니다.
 
 ### 본선
 
@@ -66,7 +66,7 @@ flowchart LR
 
     LIDAR[2D LiDAR] --> CLUSTER[Cone Clustering]
     CLUSTER --> PATH[Cone Center Path]
-    PATH --> PP[Pure Pursuit]
+    PATH --> PP[목표점 방향각 제어]
 
     YOLO --> OBS[Obstacle Decision]
     YOLO --> SIGNAL[Traffic-light Decision]
@@ -113,7 +113,7 @@ OpenCV와 YOLO의 차선 인식 결과가 동시에 제어 입력에 반영되�
 - **Middleware:** ROS2 Humble
 - **Language:** Python
 - **Perception:** OpenCV, YOLO, Camera, 2D LiDAR
-- **Control:** Stanley Controller, Pure Pursuit, 속도 스케줄링
+- **Control:** Stanley Controller, 목표점 방향각 제어, 속도 스케줄링
 - **Platform:** Ubuntu 22.04, NVIDIA Jetson, UART
 - **Validation:** ROS topic 기반 모듈 테스트, 센서별 독립 검증, 반복 주행 튜닝
 
@@ -144,6 +144,7 @@ OpenCV와 YOLO의 차선 인식 결과가 동시에 제어 입력에 반영되�
 ├── README.md
 ├── NOTICE.md
 └── docs
+    ├── contribution.md
     ├── competition.md
     ├── retrospective.md
     ├── system-design.md
